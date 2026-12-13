@@ -191,13 +191,21 @@ C:\Users\yuyap\Projects\private\ClipSync\clip-bridge\pc\.venv\Scripts\pythonw.ex
 
 作業フォルダーが違うと、`config.json` とログの場所がずれます。`main.py` 自体はスクリプトの場所を基準に設定を読むので、作業フォルダーが違っても設定は読めます。ログも `pc` フォルダに出ます。
 
-### コンソールを出さないVBSを使う場合
+上のショートカットは `pythonw.exe` を直接起動します。
+
+### PowerShellから起動する場合
+
+`pythonw.path` に実行ファイルの場所を書いておき、PowerShellから起動する方法です。`.ps1` をダブルクリックしても動きません。スタートアップに置くのは、次のリンク先を持つショートカットです。
+
+```text
+powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\yuyap\Projects\private\ClipSync\clip-bridge\pc\start-background.ps1"
+```
 
 1. `pc/pythonw.path.example` を `pc/pythonw.path` にコピーする。
 2. 1行目を、仮想環境の `pythonw.exe` のフルパスに書き換える。
-3. `pc/start-background.vbs` のショートカットを、上と同じスタートアップフォルダへ置く。
+3. 上のリンク先でショートカットを作り、スタートアップフォルダへ置く。作業フォルダーは空でよい。スクリプトが自分の場所を基準にする。
 
-VBSは `pythonw.path` のPythonで `main.py` を、ウィンドウなし（`Run` の第2引数 `0`）で起動します。パスが見つからないときはメッセージを出して終了します。VBS内のメッセージは、文字化けを避けるためASCIIにしています。
+パスが見つからないときはメッセージを出して終了します。`-ExecutionPolicy Bypass` はこの起動だけに効き、PC全体の実行ポリシーは変えません。
 
 停止するときは、タスクマネージャーで該当の `pythonw.exe` を終了します。ログの時刻が止まることで、止まったことを確認できます。
 
@@ -279,7 +287,7 @@ clip-bridge/
     ├── requirements.txt
     ├── config.example.json
     ├── pythonw.path.example
-    └── start-background.vbs
+    └── start-background.ps1
 ```
 
 アイコンを描き直すときは `web` フォルダで `python generate_icon.py` を実行します。PWAのインストール要件のため、192pxと512px、およびAndroidのマスク用アイコンも一緒に出力します。
