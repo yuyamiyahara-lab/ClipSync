@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// パスコードは次の3か所で同じ文字列にする。
+// 1. expectedPasscode() の戻り値
+// 2. スマホ画面で保存するパスコード
+// 3. pc/config.json の passcode
+//
+// 16文字以上128文字以下。使える文字は英数字、ハイフン、アンダースコアだけ。
+// 初期値 REPLACE_WITH_YOUR_PASSPHRASE のままでは、下の isConfigured() が拒否する。
+// ドキュメントIDがパスコードそのものなので、IDを知らない第三者は最新テキストを読めない。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function expectedPasscode() {
+      return "REPLACE_WITH_YOUR_PASSPHRASE";
+    }
+
+    function isConfigured() {
+      return expectedPasscode().matches('^[A-Za-z0-9_-]{16,128}$')
+        && expectedPasscode() != "REPLACE_WITH_YOUR_PASSPHRASE";
+    }
+
+    function isValidWrite(data) {
+      return data.keys().hasOnly(["text", "token", "source", "updatedAt"])
+        && data.token is string
+        && data.token == expectedPasscode()
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 100000
+        && data.source in ["paste", "share", "manual"]
+        && data.updatedAt == request.time;
+    }
+
+    match /inbox/{passcode} {
+      allow get: if isConfigured()
+        && passcode == expectedPasscode()
+        && resource.data.token == expectedPasscode();
+
+      allow create, update: if isConfigured()
+        && passcode == expectedPasscode()
+        && isValidWrite(request.resource.data);
+
+      allow list, delete: if false;
+    }
+  }
+}

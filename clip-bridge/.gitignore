@@ -1,0 +1,25 @@
+# 秘密情報とローカル設定
+web/firebase-config.js
+pc/config.json
+pc/serviceAccount.json
+pc/*adminsdk*.json
+pc/*.json
+!pc/config.example.json
+pc/*.log
+pc/*.lock
+pc/pythonw.path
+pc/.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Firebase CLI
+.firebase/
+.firebaserc
+*-debug.log
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

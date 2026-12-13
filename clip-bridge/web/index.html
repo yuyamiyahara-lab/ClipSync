@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f6e56">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>ClipBridge</title>
+    <link rel="icon" href="./icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div>
+          <p class="eyebrow">ClipBridge</p>
+          <h1>コピーをPCへ送る</h1>
+        </div>
+        <button id="settings-button" class="text-button" type="button">設定</button>
+      </header>
+
+      <div id="install-hint" class="hint" hidden>
+        共有メニューから送るには、Chromeのメニューで「アプリをインストール」または「ホーム画面に追加」をしてください。貼り付け送信は、この画面を開いたままでも使えます。
+        <button id="dismiss-hint" class="text-button" type="button">閉じる</button>
+      </div>
+
+      <p id="status" class="status" role="status">読み込み中…</p>
+
+      <button id="paste-button" class="paste-button" type="button">貼り付けて送信</button>
+
+      <form id="send-form" class="card">
+        <label for="text">テキスト</label>
+        <textarea
+          id="text"
+          maxlength="100000"
+          placeholder="長押しで貼り付けて、直してから送れます"
+          autocomplete="off"
+          autocapitalize="off"
+        ></textarea>
+        <div class="form-row">
+          <span id="counter">0 / 100000</span>
+          <button id="send-button" type="submit">この内容を送信</button>
+        </div>
+      </form>
+
+      <section class="history" aria-labelledby="history-heading">
+        <div class="form-row">
+          <h2 id="history-heading">最近の送信</h2>
+          <button id="clear-history" class="text-button" type="button">消去</button>
+        </div>
+        <p class="note">項目をタップすると、入力欄へ戻します。履歴はこのスマホの中だけに残ります。</p>
+        <p id="history-empty" class="empty">まだありません</p>
+        <ul id="history"></ul>
+      </section>
+    </div>
+
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+    <dialog id="setup-dialog" aria-labelledby="setup-title">
+      <form id="passcode-form" method="dialog">
+        <h2 id="setup-title">パスコード</h2>
+        <p id="setup-help" class="note">
+          16文字以上の英数字、-、_ を使います。Firestoreルールの expectedPasscode と、PCの config.json と同じ文字列にしてください。
+        </p>
+        <label for="passcode-input">パスコード</label>
+        <input
+          id="passcode-input"
+          type="password"
+          maxlength="128"
+          autocomplete="off"
+          spellcheck="false"
+          autocapitalize="off"
+          inputmode="text"
+        >
+        <label class="check">
+          <input id="passcode-visible" type="checkbox">
+          表示する
+        </label>
+        <p id="passcode-error" class="error" hidden></p>
+        <div class="dialog-actions">
+          <button id="close-setup" class="secondary" type="button" value="cancel">閉じる</button>
+          <button id="clear-passcode" class="secondary" type="button" hidden>消去</button>
+          <button id="save-passcode" type="submit" value="default">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="hint">ClipBridgeを使うにはJavaScriptを有効にしてください。</p>
+    </noscript>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
